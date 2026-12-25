@@ -33,7 +33,9 @@ inline void load_environment_variables_from_file(const std::filesystem::path& pa
     std::string line;
     while (std::getline(in, line)) {
       auto kv = parser::parse_line(line);
-      if (!kv) continue;
+      if (!kv) {
+        continue;
+      }
 
       auto overwrite = 1;
       if (setenv(kv->first.c_str(), kv->second.c_str(), overwrite) == 0) {
